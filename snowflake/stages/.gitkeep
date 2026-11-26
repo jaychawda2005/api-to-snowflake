@@ -1,0 +1,6 @@
+-- External stage and file format definitions will be added in Phase 2.
+-- The stage will point to the S3 bucket where Lambda lands raw JSON.
+--
+-- Expected:
+--   CREATE STAGE raw_api_stage ...
+--   CREATE FILE FORMAT json_format ...

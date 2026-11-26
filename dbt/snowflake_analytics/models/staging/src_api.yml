@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_api
+    database: DATA_ENGINEERING_DB
+    schema: RAW
+    description: "Raw JSON data ingested from DummyJSON API via AWS Lambda."
+    # Adding freshness checks to the source tables to ensure pipeline SLAs
+    config:
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+      loaded_at_field: "ingestion_timestamp"
+    
+    tables:
+      - name: raw_products
+      - name: raw_users
+      - name: raw_carts

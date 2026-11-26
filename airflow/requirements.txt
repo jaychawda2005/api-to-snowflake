@@ -1,0 +1,7 @@
+# Airflow Dependencies
+# Add any necessary provider packages here to interact with external systems.
+
+apache-airflow-providers-snowflake>=5.0.0
+apache-airflow-providers-amazon>=8.0.0
+dbt-core>=1.7.0
+dbt-snowflake>=1.7.0

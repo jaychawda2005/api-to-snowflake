@@ -1,0 +1,74 @@
+# ============================================
+# API-to-Snowflake Data Pipeline - .gitignore
+# ============================================
+
+# ---------- Environment & Secrets ----------
+.env
+.env.local
+.env.production
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+.venv/
+venv/
+ENV/
+
+# ---------- dbt ----------
+dbt/snowflake_analytics/target/
+dbt/snowflake_analytics/dbt_packages/
+dbt/snowflake_analytics/logs/
+dbt/snowflake_analytics/profiles.yml
+
+# ---------- Airflow ----------
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+airflow/*.pid
+
+# ---------- Docker ----------
+docker/volumes/
+
+# ---------- Streamlit ----------
+streamlit/.streamlit/secrets.toml
+
+# ---------- AWS ----------
+aws/lambda/api_ingestion/package/
+*.zip
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Testing ----------
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# ---------- Misc ----------
+*.log
+*.bak
+*.tmp

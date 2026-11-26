@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Flattened representation of products."
+    columns:
+      - name: product_id
+        description: "Primary key for products."
+        tests:
+          - unique
+          - not_null
+      - name: category
+        description: "Product category."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['beauty', 'fragrances', 'furniture', 'groceries', 'home-decoration', 'kitchen-accessories', 'laptops', 'mens-shirts', 'mens-shoes', 'mens-watches', 'mobile-accessories', 'motorcycle', 'skin-care', 'smartphones', 'sports-accessories', 'sunglasses', 'tablets', 'tops', 'vehicle', 'womens-bags', 'womens-dresses', 'womens-jewellery', 'womens-shoes', 'womens-watches']
+              quote: true
+      - name: price
+        description: "Must be positive."
+        tests:
+          - not_null
+
+  - name: stg_users
+    description: "Flattened representation of users."
+    columns:
+      - name: user_id
+        description: "Primary key for users."
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['male', 'female', 'other']
+
+  - name: stg_carts
+    description: "Flattened representation of carts at the line-item grain."
+    columns:
+      - name: cart_id
+        description: "The parent cart identifier."
+        tests:
+          - not_null
+      - name: product_id
+        description: "The product identifier for the line item."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: user_id
+        description: "The user who owns the cart."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id

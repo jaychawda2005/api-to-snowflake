@@ -1,0 +1,6 @@
+-- Intermediate models will be added here in Phase 3.
+-- These models join staging tables, apply business logic,
+-- and prepare data for the final dimensional model.
+--
+-- Naming convention: int_{entity}__{verb}.sql
+-- Example:           int_events__pivoted.sql

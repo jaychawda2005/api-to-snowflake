@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Dimensional table for products."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_user
+    description: "Dimensional table for users."
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_cart_items
+    description: "Fact table for cart line items."
+    columns:
+      - name: cart_item_key
+        tests:
+          - unique
+          - not_null
+      - name: cart_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_user')
+              field: user_id

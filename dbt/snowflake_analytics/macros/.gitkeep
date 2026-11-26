@@ -1,0 +1,4 @@
+# dbt macros will be added here.
+# Expected macros:
+#   - generate_schema_name.sql  (custom schema naming)
+#   - cents_to_dollars.sql      (example unit conversion)

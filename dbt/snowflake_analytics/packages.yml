@@ -1,0 +1,13 @@
+# ============================================
+# dbt Packages
+# ============================================
+# Install with:  dbt deps
+
+packages:
+  # dbt-utils: Generic tests, surrogate keys, pivot, date spine, etc.
+  - package: dbt-labs/dbt_utils
+    version: ">=1.1.0"
+
+  # codegen: Auto-generate staging models and source YAML from Snowflake
+  - package: dbt-labs/codegen
+    version: ">=0.12.0"

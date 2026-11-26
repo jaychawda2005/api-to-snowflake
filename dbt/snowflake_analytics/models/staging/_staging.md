@@ -1,0 +1,6 @@
+-- Staging models will be added here in Phase 3.
+-- Each staging model is a 1-to-1 mapping from a source table,
+-- performing only: renaming, casting, and minimal cleaning.
+--
+-- Naming convention: stg_{source}__{entity}.sql
+-- Example:           stg_api__raw_events.sql

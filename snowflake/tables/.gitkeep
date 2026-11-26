@@ -1,0 +1,9 @@
+-- Raw table definitions (VARIANT columns) will be added in Phase 2
+-- after inspecting the actual API response structure.
+--
+-- Expected pattern:
+--   CREATE TABLE raw.api_data (
+--     raw_json   VARIANT,
+--     loaded_at  TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+--     filename   VARCHAR
+--   );

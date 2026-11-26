@@ -1,0 +1,11 @@
+# AWS Lambda — API Ingestion Dependencies
+# ========================================
+# Pinned version ranges for reproducible builds.
+#
+# NOTE: boto3 is pre-installed in the Lambda runtime.
+# We include it here for local development and testing only.
+# In a production deployment package, exclude boto3 to reduce size.
+
+requests>=2.31.0,<3.0.0
+tenacity>=8.2.0,<9.0.0
+boto3>=1.34.0,<2.0.0

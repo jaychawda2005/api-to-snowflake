@@ -1,0 +1,11 @@
+-- Marts (dimensional model) will be added here in Phase 3.
+-- This layer contains the final fact and dimension tables
+-- consumed by Streamlit and BI tools.
+--
+-- Naming conventions:
+--   Fact tables:      fct_{business_process}.sql
+--   Dimension tables: dim_{entity}.sql
+--
+-- Examples:
+--   fct_daily_weather.sql
+--   dim_location.sql

@@ -1,0 +1,3 @@
+# dbt generic/schema tests go here.
+# Custom singular tests (SQL queries that should return 0 rows on success)
+# will be added alongside the models in Phase 3.
